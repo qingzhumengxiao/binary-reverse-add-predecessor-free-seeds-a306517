@@ -1,0 +1,6 @@
+name = "a306517_numerical_seeds"
+defaultTargets = ["NumericSeeds"]
+
+[[lean_lib]]
+name = "NumericSeeds"
+roots = ["Counterexample", "InfiniteSeeds", "NumericSeeds"]

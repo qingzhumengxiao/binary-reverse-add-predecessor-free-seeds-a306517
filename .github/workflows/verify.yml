@@ -1,0 +1,30 @@
+name: Verify formal proofs
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean toolchain
+        working-directory: lean
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan zstd
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version
+      - name: Build and check the axioms of the stated results
+        working-directory: lean
+        run: |
+          set -euo pipefail
+          lake build
+          printf '%s\n' 'import NumericSeeds' '#print axioms A306517.Literal.arbitrarily_large_literal_members' '#print axioms A306517.Seeds.seed_orbits_pairwise_disjoint' > KernelAudit.lean
+          lake env lean KernelAudit.lean | tee audit.log
+          grep -Fx "'A306517.Literal.arbitrarily_large_literal_members' depends on axioms: [propext, Classical.choice, Quot.sound]" audit.log
+          grep -Fx "'A306517.Seeds.seed_orbits_pairwise_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]" audit.log
