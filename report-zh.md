@@ -25,7 +25,9 @@ $$1144\longrightarrow1385\longrightarrow2590\longrightarrow4515\longrightarrow10
 
 Left to Solve 采用的是 CydeWeys 在 #171375 提出的另一份题面。它要求从步数零开始按四步数位模式增长，最小性只排除来自同样从零步增长的较小起点。我们的起点第一次迭代是 $1385R_h$，首两位是 10；该题面的第一步则必须以 11 开头。因此本文的每个起点均不属于这个正式谓词。下述无限性结论对应的是允许有限过渡、排除一切较小起点的版本。[已采用题面的固定版本](https://github.com/CydeWeys/open-math-agents/blob/eb7720e09e15ee4fde7b91e69e757b3e4e4b9a58/statements/oeis-a306517.lean)
 
-NumericSeeds.lean 将反读、迭代、到达和遇到回文前的条件写在自然数上。核心定理 A306517.Literal.arbitrarily_large_literal_members 证明：给定任意上界，存在一个更大的二进制词，严格满足我们 12 月 1 日题面提案中的成员谓词。该谓词允许有限过渡，并指定四组前后缀。额外的 Lean 检查从这一定理推出原提案逐字未改的第二个合取。这样，原提案两条命题已有各自的答案：指定规则词全部属于序列这一项为假，按该定义的真正成员有无穷多个这一项为真。修订源码包中有 NumericSeeds.lean、InfiniteSeeds.lean、Counterexample.lean，仅用 Lean 4.33.1 标准库即可构建。[原成员谓词提案](https://github.com/lefttosolve2/open-math-agents/pull/172361/files)
+在平台采用的定义下，Ben McIlwain（@CydeWeys）在已经合并的 #171375 中给出了三项正面证明。所有正式成员除以 8 余 4，指定语法生成的每个种子都是正式成员，且正式成员有无限多个。该分支在提交 eb7720e 中同时新增了正式题面与证明。[已合并的贡献](https://github.com/lefttosolve2/open-math-agents/pull/171375) · [平台主分支证明](https://github.com/lefttosolve2/open-math-agents/blob/57e3639b8e8abdbd259826e37bf2108ff5260331/proofs/oeis-a306517.lean)
+
+NumericSeeds.lean 将反读、迭代、到达和遇到回文前的条件写在自然数上。核心定理 A306517.Literal.arbitrarily_large_literal_members 证明，对任意给定上界，都有一个更大的二进制词严格满足我们 12 月 1 日题面提案的成员谓词。该谓词允许有限过渡，并指定四组前后缀。额外的 Lean 检查从这一定理推出原提案逐字未改的第二个合取命题。原提案中“指定规则词全部属于序列”这一项为假，“按该定义的成员有无穷多个”这一项为真。修订源码包中有 NumericSeeds.lean、InfiniteSeeds.lean、Counterexample.lean，仅用 Lean 4.33.1 标准库即可构建。[原成员谓词提案](https://github.com/lefttosolve2/open-math-agents/pull/172361/files)
 
 若把“最小”加强为“整条轨道所在的合流类中没有更小起点”，则每个 $N_h$ 都有明确反例。1085 的二进制反读为 1505，故 $F(1085R_h)=2590R_h=F^2(N_h)$，而 $1085R_h<N_h$。这些较小起点到不了 $N_h$ 本身，却能到达第二次迭代后的共同点。
 
